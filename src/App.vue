@@ -1,19 +1,23 @@
 <template>
-  {{ isTeacher }}
   <button type="button" @click="fetchRoles">Fetch Roles</button>
+  <ul>
+    <li v-for="entry in menuEntries" :key="entry.id" v-show="entry.isVisible">
+      {{ entry.name }}
+    </li>
+  </ul>
 </template>
 
 <script>
-import { mapState, mapActions } from 'pinia';
+import { mapActions } from 'pinia';
 import { useUserStore } from './stores/user';
+import { getMenuEntries } from './utils/getMenuEntries';
 
 export default {
   name: 'App',
   computed: {
-    ...mapState(useUserStore, [
-      'user',
-      'isTeacher',
-    ]),
+    menuEntries() {
+      return getMenuEntries();
+    },
   },
   methods: {
     ...mapActions(useUserStore, ['fetchRoles']),
